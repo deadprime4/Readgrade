@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Flame, Zap, Target, Trophy, Clock, BookOpen, Sparkles, Bot, Lock, NotebookPen, Youtube, Timer as TimerIcon, Play,
+  Flame, Zap, Target, Trophy, Clock, BookOpen, Sparkles, Bot, Lock, NotebookPen, MonitorPlay, Timer as TimerIcon, Play,
   Pencil, TrendingUp, AlertTriangle, CheckCircle2, ChevronRight, Compass, RefreshCw, GraduationCap,
 } from 'lucide-react';
 import { get } from '../api.js';
@@ -16,12 +16,12 @@ const QUICK = [
   { to: '/lockin', label: 'Lock In', icon: Lock, tone: 'bg-warn/15 text-warn' },
   { to: '/notes', label: 'Notes', icon: NotebookPen, tone: 'bg-accent/15 text-accent' },
   { to: '/textbook', label: 'Solutions', icon: BookOpen, tone: 'bg-primary/12 text-primary' },
-  { to: '/youtube', label: 'Videos', icon: Youtube, tone: 'bg-danger/12 text-danger' },
+  { to: '/youtube', label: 'Videos', icon: MonitorPlay, tone: 'bg-danger/12 text-danger' },
   { to: '/gamify', label: 'Gamify', icon: Trophy, tone: 'bg-warn/15 text-warn' },
   { to: '/focus', label: 'Focus', icon: TimerIcon, tone: 'bg-accent/15 text-accent' },
 ];
 
-const ACTIVITY_ICON = { quiz: Target, note: NotebookPen, focus: TimerIcon, video: Youtube, boss: Trophy, game: Sparkles };
+const ACTIVITY_ICON = { quiz: Target, note: NotebookPen, focus: TimerIcon, video: MonitorPlay, boss: Trophy, game: Sparkles };
 
 function greeting() {
   const h = new Date().getHours();

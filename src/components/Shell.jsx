@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  LayoutDashboard, Target, Bot, Mic, Sparkles, Lock, NotebookPen, BookOpen, Youtube, Trophy, Timer,
+  LayoutDashboard, Target, Bot, Mic, Sparkles, Lock, NotebookPen, BookOpen, MonitorPlay, Trophy, Timer,
   Settings as SettingsIcon, Menu, X, LogOut, User, Sun, Moon, Monitor, Flame, Zap, ChevronRight,
 } from 'lucide-react';
 import { useApp } from '../context.jsx';
@@ -17,7 +17,7 @@ export const NAV = [
   { to: '/voice', label: 'Voice Learning', icon: Mic },
   { to: '/animated', label: 'Animated Learning', icon: Sparkles },
   { to: '/textbook', label: 'Textbook Solutions', icon: BookOpen },
-  { to: '/youtube', label: 'Video Learning', icon: Youtube },
+  { to: '/youtube', label: 'Video Learning', icon: MonitorPlay },
   { to: '/gamify', label: 'Gamify', icon: Trophy },
   { to: '/focus', label: 'Focus Mode', icon: Timer },
   { to: '/settings', label: 'Settings', icon: SettingsIcon, bottom: true },

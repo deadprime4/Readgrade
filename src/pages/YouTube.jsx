@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  Youtube, Search, Play, Bookmark, BookmarkCheck, Trash2, ExternalLink, History, RefreshCw,
+  MonitorPlay, Search, Play, Bookmark, BookmarkCheck, Trash2, ExternalLink, History, RefreshCw,
   ListVideo, Film, AlertTriangle, Info, X, Clock, Library, Sparkles, Link2,
 } from 'lucide-react';
 import { get, post, del } from '../api.js';
@@ -222,7 +222,7 @@ export default function YouTube() {
             {item.title}
           </h3>
           <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-brand-700 dark:text-brand-300">
-            <Youtube className="h-3.5 w-3.5 shrink-0" /> <span className="truncate">{item.channel || 'Unknown channel'}</span>
+            <MonitorPlay className="h-3.5 w-3.5 shrink-0" /> <span className="truncate">{item.channel || 'Unknown channel'}</span>
           </p>
           {item.publishedAt && (
             <p className="mt-0.5 text-[11px] text-slate-400">
@@ -267,7 +267,7 @@ export default function YouTube() {
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-          <Youtube className="h-6 w-6 text-rose-600" /> YouTube Learning
+          <MonitorPlay className="h-6 w-6 text-rose-600" /> YouTube Learning
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           Find educational videos, channels and public playlists for your board, class, subject and chapter.
@@ -408,7 +408,7 @@ export default function YouTube() {
 
           {!loading && !err && !result && (
             <EmptyState
-              icon={Youtube}
+              icon={MonitorPlay}
               title="Search educational videos and playlists"
               text="Enter a query, or choose a subject and chapter and press Search. Results come straight from YouTube Data API v3 — nothing is invented when the API is unavailable."
             />

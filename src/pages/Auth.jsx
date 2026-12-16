@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Zap, Mail, LockKeyhole, User, ArrowRight, Bot, NotebookPen, Target, Youtube, Trophy, Timer, Mic, Sparkles, BookOpen, ShieldCheck,
+  Zap, Mail, LockKeyhole, User, ArrowRight, Bot, NotebookPen, Target, MonitorPlay, Trophy, Timer, Mic, Sparkles, BookOpen, ShieldCheck,
 } from 'lucide-react';
 import { post } from '../api.js';
 import { useApp } from '../context.jsx';

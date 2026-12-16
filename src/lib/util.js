@@ -39,6 +39,8 @@ export function clock(seconds) {
   return `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
+export const formatClock = clock;
+
 export function scoreTone(ratio) {
   const r = Number(ratio) || 0;
   if (r >= 0.8) return 'text-accent';
