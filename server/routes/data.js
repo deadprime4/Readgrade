@@ -167,6 +167,8 @@ router.delete('/notes/:id', handle(async (req, res) => {
 }));
 
 /* ---------------------------------- uploads ---------------------------------- */
+const UPLOAD_CONTEXTS = ['lockin', 'tutor', 'notes', 'textbook'];
+
 const ALLOWED_MIME = {
   'image/png': 'png',
   'image/jpeg': 'jpg',
@@ -201,7 +203,6 @@ function uploadOut(row) {
 }
 
 router.get('/uploads', handle(async (req, res) => {
-  const UPLOAD_CONTEXTS = ['lockin', 'tutor', 'notes', 'textbook'];
   const context = UPLOAD_CONTEXTS.includes(String(req.query.context)) ? String(req.query.context) : 'lockin';
   const rows = all('SELECT * FROM uploads WHERE user_id = ? AND context = ? ORDER BY id DESC LIMIT 60', [req.user.id, context]);
   res.json({ uploads: rows.map(uploadOut) });
