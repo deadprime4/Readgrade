@@ -16,7 +16,7 @@
     "cookie-parser": "^1.4.7",
     "express": "^4.22.3",
     "multer": "^2.5.0",
-    "pdfjs-dist": "^5.6.205",
+    "pdfjs-dist": "^6.5.438",
     "sql.js": "^1.17.0"
   },
   "devDependencies": {
