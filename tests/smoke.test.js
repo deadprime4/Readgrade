@@ -238,9 +238,11 @@ async function main() {
   });
 
   const tb = await call('POST', '/api/textbook/solutions', { body: { subject: 'Physics', chapter: 'Electric Charges and Fields', exercise: '1.1' } });
-  check('textbook solutions without OpenRouter key returns 503 config_missing', () => {
-    assert.equal(tb.status, 503, JSON.stringify(tb.data));
-    assert.equal(tb.data.error.code, 'config_missing');
+  check('textbook solutions never invent a missing exercise: asks for an upload (422 needs_upload)', () => {
+    assert.equal(tb.status, 422, JSON.stringify(tb.data));
+    assert.equal(tb.data.error.code, 'needs_upload');
+    assert.equal(tb.data.error.needsUpload, true);
+    assert.ok(!Array.isArray(tb.data.answers));
   });
 
   const msgs = await call('GET', '/api/messages');
@@ -365,6 +367,12 @@ async function main() {
     assert.ok(relog.data.level.xp > 0);
   });
 
+  const api404 = await call('GET', '/api/definitely-not-real');
+  check('unknown API endpoint returns JSON 404 for a signed-in user', () => {
+    assert.equal(api404.status, 404);
+    assert.equal(api404.data.error.code, 'not_found');
+  });
+
   const out = await call('POST', '/api/auth/logout');
   check('logout clears the session', () => assert.equal(out.status, 200));
   const meAfter = await call('GET', '/api/auth/me');
@@ -383,10 +391,10 @@ async function main() {
     assert.equal(deep.status, 200);
     assert.match(deep.ct, /text\/html/);
   });
-  const api404 = await call('GET', '/api/definitely-not-real', { sendCookie: false });
-  check('unknown API endpoint returns JSON 404', () => {
-    assert.equal(api404.status, 404);
-    assert.equal(api404.data.error.code, 'not_found');
+  const apiAnon = await call('GET', '/api/definitely-not-real', { sendCookie: false });
+  check('unknown API endpoint is gated behind authentication for anonymous callers (401)', () => {
+    assert.equal(apiAnon.status, 401);
+    assert.equal(apiAnon.data.error.code, 'unauthenticated');
   });
 }
 
