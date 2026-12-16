@@ -122,7 +122,9 @@ async function main() {
   check('register creates the account, session cookie and default profile', () => {
     assert.equal(reg.status, 200, JSON.stringify(reg.data));
     assert.equal(reg.data.user.email, 'asha@example.com');
-    assert.equal(reg.data.profile.board, 'Karnataka State Board');
+    assert.equal(reg.data.profile.board, 'CBSE');
+    assert.equal(reg.data.profile.level, 'Class 10');
+    assert.equal(reg.data.profile.theme, 'system');
     assert.match(cookie, /^ss_sid=.+/);
   });
 
