@@ -134,6 +134,7 @@ function GameRunner({ game, onDone, onExit }) {
         game,
         score: Math.round((correctCount / total) * 100),
         accuracy: Number((correctCount / total).toFixed(3)),
+        durationSeconds: duration,
         duration_s: duration,
         meta: { correct: correctCount, asked: total, rounds: rounds.length },
       });

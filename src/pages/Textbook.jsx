@@ -11,6 +11,7 @@ import {
 } from '../components/ui.jsx';
 import { BOARDS, LEVELS, STREAM_NAMES, subjectsFor } from '../../shared/curriculum.js';
 import { cls, timeAgo } from '../lib/util.js';
+import { mdToHtml } from '../lib/markdown.js';
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -88,8 +89,8 @@ function buildPrintHtml(r) {
   return parts.join('\n');
 }
 
-let mdToHtmlSafe = (s) => esc(s).replace(/\n/g, '<br>');
-let mdToHtmlInline = (s) => esc(s);
+const mdToHtmlSafe = (s) => mdToHtml(s);
+const mdToHtmlInline = (s) => mdToHtml(s).replace(/^<p>/, '').replace(/<\/p>\s*$/, '');
 
 function openPrintWindow(title, bodyHtml) {
   const w = window.open('', '_blank', 'noopener,width=900,height=1000');
@@ -110,7 +111,7 @@ function openPrintWindow(title, bodyHtml) {
 async function copyText(text, notify, msg) {
   try {
     await navigator.clipboard.writeText(text || '');
-    notify(msg || 'Copied to clipboard.', 'ok');
+    notify(msg || 'Copied to clipboard.', 'success');
   } catch {
     notify('Clipboard is not available in this browser.', 'warn');
   }

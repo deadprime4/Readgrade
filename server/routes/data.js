@@ -201,7 +201,8 @@ function uploadOut(row) {
 }
 
 router.get('/uploads', handle(async (req, res) => {
-  const context = ['lockin', 'tutor'].includes(String(req.query.context)) ? String(req.query.context) : 'lockin';
+  const UPLOAD_CONTEXTS = ['lockin', 'tutor', 'notes', 'textbook'];
+  const context = UPLOAD_CONTEXTS.includes(String(req.query.context)) ? String(req.query.context) : 'lockin';
   const rows = all('SELECT * FROM uploads WHERE user_id = ? AND context = ? ORDER BY id DESC LIMIT 60', [req.user.id, context]);
   res.json({ uploads: rows.map(uploadOut) });
 }));
@@ -217,7 +218,7 @@ router.post('/uploads', (req, res, next) => {
 }, handle(async (req, res) => {
   const file = req.file;
   if (!file) throw new HttpError(400, 'No file was uploaded.');
-  const context = req.body.context === 'tutor' ? 'tutor' : 'lockin';
+  const context = UPLOAD_CONTEXTS.includes(String(req.body.context)) ? String(req.body.context) : 'lockin';
   const profile = readProfile(req.user.id);
   const filename = String(file.originalname || 'file').replace(/[\u0000-\u001f<>"]/g, '').slice(0, 180) || 'file';
   const ext = ALLOWED_MIME[file.mimetype] || 'bin';
@@ -461,7 +462,7 @@ router.post('/exercises', handle(async (req, res) => {
   if (!game) throw new HttpError(400, 'Unknown exercise.');
   const score = clampInt(b.score, 0, 100000, 0);
   const accuracy = Math.max(0, Math.min(1, Number(b.accuracy) || 0));
-  const durationSeconds = clampInt(b.durationSeconds, 1, 3600, 30);
+  const durationSeconds = clampInt(b.durationSeconds ?? b.duration_s, 1, 3600, 30);
   const stamp = nowIso();
   insert('INSERT INTO exercise_sessions (user_id, game, score, accuracy, duration_s, meta, created_at) VALUES (?,?,?,?,?,?,?)', [
     req.user.id, game, score, accuracy, durationSeconds, JSON.stringify(b.meta && typeof b.meta === 'object' ? b.meta : {}), stamp,

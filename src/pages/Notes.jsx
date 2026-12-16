@@ -80,7 +80,6 @@ export default function Notes() {
   const [pane, setPane] = useState('write');
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState(0);
-  const contentRef = useRef(null);
 
   const [aiOpen, setAiOpen] = useState(false);
   const [ai, setAi] = useState({ mode: 'chapter', subject: subjects[0], chapter: '', topic: '' });
@@ -176,7 +175,7 @@ export default function Notes() {
       const note = d.note || d;
       if (note?.id) setActiveId(note.id);
       setSavedAt(Date.now());
-      notify(wasNew ? 'Note created.' : 'Note saved.', 'ok');
+      notify(wasNew ? 'Note created.' : 'Note saved.', 'success');
       await load(q);
     } catch (e) {
       notify(e.message || 'Could not save the note. Your text is still here — try again.', 'error');
@@ -193,7 +192,7 @@ export default function Notes() {
         setActiveId(null);
         setEditorOpen(false);
       }
-      notify('Note deleted.', 'ok');
+      notify('Note deleted.', 'success');
       await load(q);
     } catch (e) {
       notify(e.message || 'Could not delete the note.', 'error');
@@ -213,7 +212,7 @@ export default function Notes() {
   const copyText = async (text, msg) => {
     try {
       await navigator.clipboard.writeText(text || '');
-      notify(msg || 'Copied to clipboard.', 'ok');
+      notify(msg || 'Copied to clipboard.', 'success');
     } catch {
       notify('Clipboard is not available in this browser.', 'warn');
     }
@@ -282,7 +281,7 @@ export default function Notes() {
     }));
     setPane('write');
     resetAi();
-    notify('AI draft added to the editor. Review it before saving.', 'ok');
+    notify('AI draft added to the editor. Review it before saving.', 'success');
   };
 
   const saveDraftAsNote = async () => {
@@ -298,7 +297,7 @@ export default function Notes() {
         content,
       });
       const note = d.note || d;
-      notify('Saved as a new note.', 'ok');
+      notify('Saved as a new note.', 'success');
       await load(q);
       if (note?.id) {
         setActiveId(note.id);
@@ -324,7 +323,7 @@ export default function Notes() {
       content: [d.content, text].filter(Boolean).join('\n\n'),
     }));
     setPane('write');
-    notify(`Inserted ${text.length.toLocaleString()} characters of extracted text.`, 'ok');
+    notify(`Inserted ${text.length.toLocaleString()} characters of extracted text.`, 'success');
   };
 
   const aiDraftContent = useMemo(() => draftToContent(aiDraft), [aiDraft]);
@@ -642,7 +641,6 @@ export default function Notes() {
 
                 {pane === 'write' ? (
                   <Textarea
-                    ref={contentRef}
                     value={draft.content}
                     onChange={(e) => setDraft((d) => ({ ...d, content: e.target.value }))}
                     rows={16}
